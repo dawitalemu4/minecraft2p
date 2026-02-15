@@ -3,15 +3,17 @@ OnExit(Cleanup)
 
 ; Create desktop shortcut from profile on curseforge, then copy url from shortcut's properties
 ; Can be any way of launching minecraft
-Run("curseforge://launch-game?instanceId=bb36a89c-d695-43c2-8850-43e55660aaaa&gameId=432")
-WinWaitActive("Minecraft* Forge") ; Must match the prefix of your final window title 
-Sleep(25000) ; Depends on speed of your pc (mine is a slow and old gaming laptop)
+Run("curseforge://launch-game?instanceId=312f70eb-3e4d-4eaa-b8b9-a62de13bd74e&gameId=432")
+WinWaitActive("Minecraft NeoForge* 1.21.11") ; Must match the prefix of your final window title 
+Sleep(15000) ; Depends on speed of your pc (mine is a slow and old gaming laptop)
 WinSetTitle("Minecraft - Player1") ; Change the window title, important for WinMove later
+Send "#+{Left}"
+Send "#+{Right}"
 
 ; Second player, can repeat for more players, just have to adjust WinMove below
-Run("curseforge://launch-game?instanceId=acd41d93-1360-43e8-9fdd-7e81e5d7f4ce&gameId=432")
-WinWaitActive("Minecraft* Forge")
-Sleep(25000)
+Run("curseforge://launch-game?instanceId=8b961df9-4592-4156-95fd-21563d0b36af&gameId=432")
+WinWaitActive("Minecraft NeoForge* 1.21.11")
+Sleep(20000)
 WinSetTitle("Minecraft - Player2")
 
 ; Get hwnd of both minecraft instances
@@ -25,14 +27,15 @@ WinMinimize()
 
 RemoveBorders(mc1)
 RemoveBorders(mc2)
-Sleep(5000)
+Sleep(1000)
+WinHide("ahk_class Shell_TrayWnd")
 
 ; Position Two Windows on 4K screen (3840 x 2160)
 ; left, right, horizontal size, vertical size
 WinWait("Minecraft - Player1")
-WinMove(0, 0, 1920, 2160)
+WinMove(0, 0, 1280, 1440)
 WinWait("Minecraft - Player2")
-WinMove(1920, 0, 1920, 2160)
+WinMove(1280, 0, 1280, 1440)
 
 
 WaitForWindow(title, excludeID := "") {
